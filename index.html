@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #location{
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Get location</h1>
+    <div id="location"></div>
+<button id="get-location-button">Location</button>
+
+<script>
+
+    function getlocation(p){
+        let latitude = p.coords.latitude;
+        let longitude = p.coords.longitude;
+
+        console.log("Latitude is : "+p.coords.latitude);
+        console.log("Longitude is: "+ p.coords.longitude);
+        document.getElementById('location').innerHTML = `Latitude is: ${latitude}<br> Longitude is ${longitude}`
+    }
+    function error(e){
+        console.log('error', e);
+        document.getElementById('location').innerHTML = 'error'+ e ;
+    }
+    const button = document.getElementById('get-location-button')
+    button.addEventListener('click', async () => {
+        navigator.geolocation.getCurrentPosition(getlocation, error)
+    })
+</script>
+</body>
+</html>
